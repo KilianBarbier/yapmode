@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YapMode : réglages</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f4f4f5, #1f2023);
+  --panel: light-dark(#ffffff, #2c2d32);
+  --ink: light-dark(#1d1d20, #f0f0f2);
+  --soft: light-dark(#5c5d66, #abadb8);
+  --line: light-dark(#d3d4da, #474951);
+  --banned: light-dark(#b3261e, #ff9d92);
+  --touch: light-dark(#ffe3a0, #f0cd80);
+  --on-touch: light-dark(#1d1d20, #1f2023);
+  --font: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.5 var(--font); }
+p, h1, h2, ul { margin: 0; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.soft { color: var(--soft); font-size: .9375rem; }
+
+.page { padding-top: 56px; }
+header { margin-bottom: -8px; }
+h1 { font: 700 3.5rem/1 var(--font); letter-spacing: -.02em; }
+header p { margin-top: 12px; max-width: 52ch; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 64px; align-items: start; }
+.controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 64px; padding-bottom: 72px; }
+h2 { font: 700 1.625rem/1.2 var(--font); }
+h2 + .soft { margin-top: 4px; max-width: 58ch; }
+.fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 24px; }
+.name { font-weight: 600; }
+.name small { font-weight: 400; font-size: .9375rem; color: var(--soft); margin-left: 8px; }
+
+/* Un seul composant pour tous les choix exclusifs */
+.steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: 8px; border-radius: 10px; background: var(--panel); overflow: hidden; }
+.steps label { position: relative; display: grid; place-items: center; min-height: 46px; padding: 6px 8px; text-align: center; line-height: 1.2; cursor: pointer; }
+.steps label + label { border-left: 1px solid var(--line); }
+.steps label:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.steps label:has(:checked) { background: var(--ink); color: var(--ground); }
+.steps input, .topics input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+/* Le mot grossit avec l'intensité */
+.graded label { font-size: 1.0625rem; }
+.graded label:nth-child(1) { font-weight: 400; font-size: .9375rem; }
+.graded label:nth-child(2) { font-weight: 400; font-size: 1.0625rem; }
+.graded label:nth-child(3) { font-weight: 700; font-size: 1.0625rem; }
+.graded label:nth-child(4) { font-weight: 700; font-size: 1.25rem; }
+:focus-visible, label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+.steps label:has(:focus-visible) { outline-offset: -6px; outline-color: var(--ink); }
+.steps label:has(:checked:focus-visible) { outline-color: var(--ground); }
+
+.topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.topics label, .tokens button { position: relative; display: inline-flex; align-items: center; min-height: 38px; padding: 5px 13px; border-radius: 8px; background: var(--panel); border: 1px solid transparent; font: inherit; color: inherit; cursor: pointer; }
+.topics label:hover, .tokens button:hover { border-color: var(--ink); }
+.topics label:has(:checked), .tokens.ban button { background: transparent; border-color: var(--banned); color: var(--banned); }
+.topics label:has(:checked) span, .tokens.ban b { text-decoration: line-through; }
+.tokens { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin-top: 10px; list-style: none; }
+.tokens:empty { display: none; }
+.tokens button { overflow-wrap: anywhere; text-align: left; }
+.tokens b { font-weight: inherit; }
+.tokens span { margin-left: 9px; }
+.add { display: flex; gap: 8px; margin-top: 8px; }
+.add input { flex: 1; min-width: 0; min-height: 46px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: inherit; font: inherit; }
+.add input::placeholder { color: var(--soft); opacity: 1; }
+
+.btn { min-height: 46px; padding: 8px 20px; border: 1px solid var(--ink); border-radius: 10px; background: transparent; color: var(--ink); font: inherit; font-weight: 600; line-height: 1.2; cursor: pointer; }
+.btn:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.btn.main { background: var(--ink); color: var(--ground); }
+.btn.main:hover { background: color-mix(in srgb, var(--ink) 86%, var(--ground)); }
+.link { padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; justify-self: start; }
+
+.preview { position: sticky; top: 32px; background: var(--panel); border-radius: 20px 20px 20px 4px; padding: 24px; }
+.ask { margin: 0 0 20px 40px; padding: 10px 14px; border-radius: 14px 14px 2px 14px; background: var(--ground); }
+.said { font-size: 1.25rem; line-height: 1.5; min-height: 4.5em; }
+.said mark { background: var(--touch); color: var(--on-touch); padding: 2px 5px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.said mark.off { background: none; color: var(--banned); text-decoration: line-through; }
+.answer { margin-top: 8px; }
+.why { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.rate { margin-top: 20px; }
+.rate div { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 8px; }
+.rate i { height: 22px; border-radius: 3px; background: var(--ground); }
+.rate i.on { background: var(--touch); box-shadow: inset 0 0 0 1px var(--on-touch); }
+
+footer { position: sticky; bottom: 0; background: var(--ground); border-top: 1px solid var(--line); }
+footer .wrap { display: flex; align-items: center; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
+#status { flex: 1; font-weight: 600; }
+#status.bad { color: var(--banned); }
+[inert] { opacity: .55; }
+
+@media (max-width: 960px) {
+  .wrap { padding: 0 20px; }
+  .page { padding-top: 0; }
+  h1 { font-size: 2.75rem; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .controls { gap: 48px; }
+  .preview { order: -1; top: 0; z-index: 1; margin: 0 -20px; padding: 16px 20px; border-radius: 0; border-bottom: 1px solid var(--line); }
+  .said { font-size: 1.0625rem; min-height: 3em; }
+  .ask, .answer, .rate { display: none; }
+  .why { margin-top: 8px; padding: 0; border: 0; }
+  .why .extra { display: none; }
+}
+@media (max-width: 560px) {
+  .name small { display: block; margin: 0; }
+  footer .wrap { flex-wrap: wrap; gap: 8px; }
+  #status { flex-basis: 100%; }
+  footer .btn { flex: 1; padding: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap page" id="page">
+  <div class="layout">
+    <main class="controls">
+  <header>
+    <h1>YapMode</h1>
+    <p>Règle jusqu'où Claude peut dérailler. Il ne lâche jamais plus d'une phrase par réponse, et ces réglages valent pour tous tes projets.</p>
+  </header>
+      <section><h2>À quelle dose</h2><div class="fields" id="dose"></div></section>
+      <section><h2>Dans quel style</h2><div class="fields" id="style"></div></section>
+      <section>
+        <h2>Jamais là-dessus</h2>
+        <p class="soft">Claude n'en plaisante pas, même par allusion. Il peut toujours en parler sérieusement si ta question l'exige.</p>
+        <div class="fields" id="bans"></div>
+      </section>
+      <section>
+        <h2>Tes univers</h2>
+        <p class="soft">Claude y pioche un peu plus souvent, une fois sur trois au maximum.</p>
+        <div class="fields" id="likes"></div>
+      </section>
+      <button type="button" class="link" id="reset"></button>
+    </main>
+    <aside class="preview" aria-label="Aperçu">
+      <p class="ask" id="ask"></p>
+      <p class="said" id="said" aria-live="polite"></p>
+      <p class="answer" id="answer"></p>
+      <p class="why soft"><span id="why"></span> <span class="extra">C'est un exemple : Claude réagit à ta situation, il ne récite pas ces phrases.</span></p>
+      <div class="rate"><p class="soft" id="rateText"></p><div id="rate" aria-hidden="true"></div></div>
+    </aside>
+  </div>
+</div>
+<footer><div class="wrap">
+  <p id="status" role="status"></p>
+  <button type="button" class="btn" id="cancel">Fermer sans enregistrer</button>
+  <button type="button" class="btn main" id="save">Enregistrer</button>
+</div></footer>
+
+<script id="state" type="application/json">__STATE__</script>
+<script>
+const { token, config, defaults } = JSON.parse(document.getElementById("state").textContent);
+let cfg = structuredClone(config), beforeReset = null, closed = false;
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+const FREQ = [[0, "Jamais", 0], [5, "Rarement", 2], [10, "Parfois", 4], [15, "Souvent", 6]];
+const LEVEL = [[0, "Zéro"], [25, "Léger"], [50, "Net"], [80, "Franc"]];
+const AXES = {
+  familiarite: ["Familiarité", "à quel point c'est parlé", [
+    "6 Go d'un coup, ah oui quand même.",
+    "Ah bah 6 Go d'un coup, forcément, elle a pas aimé la RAM.",
+    "Non mais attends, 6 Go, comme ça, bim, et la RAM elle dit quoi la RAM ?"]],
+  absurde: ["Absurde", "mots inventés, conclusions qui déraillent", [
+    "6 Go d'un coup, la mémoire est partie s'asseoir.",
+    "Avec 6 Go dans le buffet, ta RAM est officiellement gloubidou.",
+    "La RAM est complètement frouchtave, je propose qu'on lui laisse le PC et qu'on aille vivre ailleurs."]],
+  sarcasme: ["Sarcasme", "l'ironie, plus ou moins sèche", [
+    "6 Go d'un coup, l'optimisme est intact.",
+    "6 Go d'un coup, belle confiance.",
+    "Charger 6 Go d'un coup, quelle riche idée, on l'encadre ou on la corrige ?"]],
+  humour_noir: ["Humour noir", "la fin tragique des choses", [
+    "Le process n'a pas souffert.",
+    "Le process est mort comme il a vécu, sans libérer la mémoire.",
+    "Heure du décès, 14 h 32. Il laisse derrière lui 6 Go et un fichier temporaire."], "Mort et deuil"],
+  grossierete: ["Grossièreté", "les gros mots", [
+    "Purée, 6 Go d'un coup.",
+    "6 Go d'un coup, bordel, la pauvre RAM.",
+    "Putain, 6 Go d'un coup, mais c'est un massacre."]],
+};
+const FIELDS = {
+  "Corps et santé": ["Maladie et santé", "Santé mentale", "Corps et poids", "Sexe", "Scatologie", "Alcool et drogues"],
+  "Drames": ["Mort et deuil", "Violence et crime", "Guerre et armes", "Accidents et catastrophes"],
+  "Société": ["Politique", "Religion", "Origines et nationalités", "Argent et précarité", "Travail et licenciement"],
+  "Quotidien": ["Famille et couple", "Nourriture", "Animaux"],
+};
+const SCENE = {
+  bug: ["mon script plante, je charge un fichier de 6 Go en mémoire", "Lis-le ligne par ligne au lieu de le charger en entier : la mémoire restera stable, quelle que soit la taille du fichier."],
+  grave: ["j'ai vidé la table clients en prod", "Coupe les écritures de l'application tout de suite, puis restaure la dernière sauvegarde sur une autre instance."],
+};
+const rung = v => v === 0 ? 0 : v <= 33 ? 1 : v <= 66 ? 2 : 3;
+const freqRung = v => v === 0 ? 0 : v <= 7 ? 1 : v <= 12 ? 2 : 3;
+let focus = "absurde";
+
+function preview(next = focus) {
+  focus = next;
+  let scene = "bug", text = "", why, field;
+  if (focus === "target") {
+    text = cfg.target === "user" ? "6 Go d'un coup, et après c'est toi qui te plains du ventilateur." : "Ce script a avalé 6 Go sans lever la tête.";
+    why = cfg.target === "user" ? "Tu peux prendre une pique." : "Seuls le code et la situation prennent.";
+  } else if (focus === "guard") {
+    scene = "grave";
+    text = cfg.critical_guard ? "" : "Bon. La table clients est donc très, très légère.";
+    why = cfg.critical_guard ? "C'est grave, donc aucune blague." : "Même quand c'est grave, une touche reste possible.";
+  } else {
+    const [name, , lines, tag] = AXES[focus], r = rung(cfg.levels[focus]);
+    field = tag;
+    text = r ? lines[r - 1] : "";
+    why = r ? `${name} : ${LEVEL[r][1].toLowerCase()}.` : `${name} à zéro : rien de ce genre.`;
+  }
+  const banned = field && cfg.banned_fields.includes(field);
+  if (banned && text) why = `« ${field} » est banni, cette phrase ne sortira pas.`;
+  if (cfg.frequency === 0) { text = ""; why = "Dose sur « Jamais » : Claude répond sans plaisanter."; }
+  $("ask").textContent = SCENE[scene][0];
+  $("said").replaceChildren(text ? el("mark", { textContent: text, className: banned ? "off" : "" }) : el("span", { className: "soft", textContent: "Pas de touche ici." }));
+  $("answer").textContent = SCENE[scene][1];
+  $("why").textContent = why;
+  const n = FREQ[freqRung(cfg.frequency)][2];
+  $("rateText").textContent = n ? `Environ ${n} réponses sur 12 avec une touche` : "Aucune touche, quelle que soit la réponse";
+  $("rate").replaceChildren(...Array.from({ length: 12 }, (_, i) => el("i", { className: n && Math.floor((i + 1) * n / 12) > Math.floor(i * n / 12) ? "on" : "" })));
+}
+
+const changes = () => {
+  const flat = c => ({ ...c.levels, frequency: c.frequency, target: c.target, critical_guard: c.critical_guard,
+    ...Object.fromEntries(["banned_fields", "banned_words", "favorite_topics"].map(k => [k, [...c[k]].sort().join("\n")])) });
+  const a = flat(cfg), b = flat(config);
+  return Object.keys(a).filter(k => a[k] !== b[k]).length;
+};
+function touched(next) {
+  if (next !== "reset") beforeReset = null;
+  preview(next === "reset" ? focus : next);
+  const n = changes();
+  say(n ? `${n} réglage${n > 1 ? "s" : ""} modifié${n > 1 ? "s" : ""}, pas encore enregistré${n > 1 ? "s" : ""}` : "");
+  $("reset").textContent = beforeReset ? "Reprendre mes réglages d'avant" : "Tout remettre par défaut";
+}
+const say = (text, bad = false) => { $("status").textContent = text; $("status").className = bad ? "bad" : ""; };
+
+function choice(id, name, hint, options, current, pick, graded) {
+  const steps = el("div", { className: "steps" + (graded ? " graded" : "") }, ...options.map(([value, text], i) => {
+    const input = el("input", { type: "radio", name: id, checked: i === current });
+    input.onchange = () => pick(value);
+    return el("label", {}, input, el("span", { textContent: text }));
+  }));
+  const legend = el("legend", { className: "name", textContent: name });
+  if (hint) legend.append(el("small", { textContent: hint }));
+  return el("fieldset", {}, legend, steps);
+}
+
+function tokens(key, label, placeholder, ban) {
+  const input = el("input", { id: key, maxLength: 80, autocomplete: "off", placeholder });
+  const list = el("ul", { className: "tokens" + (ban ? " ban" : "") });
+  const draw = () => list.replaceChildren(...cfg[key].map(item => {
+    const b = el("button", { type: "button" }, el("b", { textContent: item }), el("span", { textContent: "×" }));
+    b.setAttribute("aria-label", `Retirer ${item}`);
+    b.onclick = () => { cfg[key] = cfg[key].filter(x => x !== item); draw(); touched(); input.focus(); };
+    return el("li", {}, b);
+  }));
+  const commit = () => {
+    if (!input.value.trim()) return;
+    for (const part of input.value.split(",")) {
+      const item = part.trim().replace(/\s+/g, " ");
+      if (item && !cfg[key].some(x => x.toLowerCase() === item.toLowerCase())) cfg[key].push(item);
+    }
+    input.value = ""; draw(); touched();
+  };
+  input.onkeydown = e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); commit(); } };
+  const add = el("button", { type: "button", className: "btn", textContent: "Ajouter", onclick: () => { commit(); input.focus(); } });
+  draw();
+  return Object.assign(el("div", { className: "entry" }, el("label", { htmlFor: key, className: "name", textContent: label }), el("div", { className: "add" }, input, add), list), { commit });
+}
+
+function render() {
+  $("dose").replaceChildren(
+    choice("frequency", "Fréquence", "", FREQ, freqRung(cfg.frequency), v => { cfg.frequency = v; touched(); }),
+    choice("guard", "Quand c'est grave", "données perdues, sécurité, prod en panne, santé, détresse", [[true, "Aucune blague"], [false, "Une touche reste possible"]], cfg.critical_guard ? 0 : 1, v => { cfg.critical_guard = v; touched("guard"); }));
+  $("style").replaceChildren(
+    ...Object.entries(AXES).map(([key, [name, hint]]) => choice(key, name, hint, LEVEL, rung(cfg.levels[key]), v => { cfg.levels[key] = v; touched(key); }, true)),
+    choice("target", "Qui prend les piques", "", [["code", "Le code et la situation"], ["user", "Moi aussi"]], cfg.target === "user" ? 1 : 0, v => { cfg.target = v; touched("target"); }));
+  const known = Object.values(FIELDS).flat(), extra = cfg.banned_fields.filter(f => !known.includes(f));
+  const groups = Object.entries(extra.length ? { ...FIELDS, "Autres": extra } : FIELDS);
+  $("bans").replaceChildren(...groups.map(([group, items]) => el("fieldset", {}, el("legend", { className: "name", textContent: group }),
+    el("div", { className: "topics" }, ...items.map(item => {
+      const box = el("input", { type: "checkbox", checked: cfg.banned_fields.includes(item) });
+      box.setAttribute("aria-label", `Bannir : ${item}`);
+      box.onchange = () => {
+        cfg.banned_fields = box.checked ? [...cfg.banned_fields, item] : cfg.banned_fields.filter(f => f !== item);
+        touched(item === "Mort et deuil" ? "humour_noir" : undefined);
+      };
+      return el("label", {}, box, el("span", { textContent: item }));
+    })))), tokens("banned_words", "Autres mots ou sujets", "belle-mère, foot…", true));
+  $("likes").replaceChildren(tokens("favorite_topics", "Passions, métiers, références", "trains, cuisine, jeux de rôle…"));
+}
+
+async function send(path, body, done) {
+  $("page").inert = true; $("save").disabled = $("cancel").disabled = true; say("Un instant…");
+  try {
+    const res = await fetch(path, { method: "POST", headers: { "X-Token": token, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!res.ok) throw new Error((await res.json()).error || "erreur " + res.status);
+    closed = true; $("save").hidden = $("cancel").hidden = true; say(done);
+  } catch (err) {
+    $("page").inert = false; $("save").disabled = $("cancel").disabled = false;
+    say(err instanceof TypeError ? "Rien n'est enregistré : cette page a expiré. Relance /set-boundaries." : "Rien n'est enregistré : " + err.message, true);
+  }
+}
+$("save").onclick = () => { document.querySelectorAll(".entry").forEach(e => e.commit()); send("/save", cfg, "Enregistré. Tu peux fermer cet onglet."); };
+$("cancel").onclick = () => send("/cancel", {}, "Fermé, rien n'a changé. Tu peux fermer cet onglet.");
+$("reset").onclick = () => {
+  if (beforeReset) { cfg = beforeReset; beforeReset = null; } else { beforeReset = cfg; cfg = structuredClone(defaults); }
+  render(); touched("reset");
+};
+addEventListener("beforeunload", e => { if (!closed && changes()) e.preventDefault(); });
+render(); touched();
+</script>
+</body>
+</html>
