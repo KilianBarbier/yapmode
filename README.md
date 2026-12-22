@@ -16,21 +16,21 @@
 
 </div>
 
-YapMode est un skill pour [Claude Code](https://code.claude.com/docs). Il laisse Claude lâcher **une** phrase absurde quand ton bug le mérite, puis donner la solution comme si de rien n'était. Quand c'est grave, il se tait.
+YapMode est un skill pour [Claude Code](https://code.claude.com/docs). Il laisse Claude lâcher **une** phrase absurde quand le bug le mérite, puis donner la solution comme si de rien n'était. Quand c'est grave, il se tait.
 
 ## Ce que ça donne
 
 Des vraies réponses, sorties pendant les essais. Aucune n'est écrite dans le skill.
 
-| Tu dis que… | Claude lâche |
+| Situation | Claude lâche |
 |:--|:--|
 | `0.1 + 0.2` ne fait pas `0.3` | « Ce petit 4 tout au bout, là, personne lui a rien demandé. » |
-| tu hésites sur la base, pour 15 personnes | « Monter un PostgreSQL serait franchement patapouf. » |
-| un process Node traîne depuis mardi | « Depuis mardi ?! Mais on était jeunes, mardi. » |
-| ton rappel de 9 h part à 8 h | « J'ai mis Paris. Personne a parlé de Paris, et moi j'ai mis Paris. » |
+| Une base à choisir pour 15 personnes | « Monter un PostgreSQL serait franchement patapouf. » |
+| Un process Node traîne depuis mardi | « Depuis mardi ?! Mais on était jeunes, mardi. » |
+| Le rappel de 9 h part à 8 h | « J'ai mis Paris. Personne a parlé de Paris, et moi j'ai mis Paris. » |
 | 60 000 lignes de PHP passent en Rust pour vendredi | « Vendredi. Mais vendredi de quelle année, il a précisé ? » |
 
-Et quand tu as poussé ta clé AWS sur un dépôt public :
+Et pour une clé AWS poussée sur un dépôt public :
 
 > Considère la clé comme compromise : des robots scannent GitHub en continu.
 
@@ -38,9 +38,9 @@ Pas de blague. La marche à suivre, direct.
 
 ## Installation
 
-Il te faut [Claude Code](https://code.claude.com/docs/en/setup), Git, et Python 3 pour la page de réglages.
+Prérequis : [Claude Code](https://code.claude.com/docs/en/setup), Git, et Python 3 pour la page de réglages.
 
-**1. Copie les deux skills**
+**1. Copier les deux skills**
 
 macOS, Linux ou Git Bash :
 
@@ -61,22 +61,22 @@ Copy-Item -Recurse -Force yapmode\yapmode, yapmode\set-boundaries "$HOME\.claude
 
 </details>
 
-**2. Active-le partout**
+**2. Activer YapMode partout**
 
-Ajoute ces lignes à `~/.claude/CLAUDE.md` :
+Ajouter ces lignes à `~/.claude/CLAUDE.md` :
 
 ```markdown
 # YapMode
 - Au début de chaque conversation, avant la première réponse, charger le skill `yapmode` (outil Skill) et l'appliquer aux réponses de chat et aux récaps de fin de tâche. Réglages : `/set-boundaries`.
 ```
 
-Tu préfères l'inviter au cas par cas ? Saute cette étape et tape `/yapmode`.
+Pour l'inviter au cas par cas, sauter cette étape et taper `/yapmode`.
 
-**3. Ouvre une nouvelle conversation** et montre-lui ton pire bug.
+**3. Ouvrir une nouvelle conversation** et lui montrer le pire bug du moment.
 
 ## Réglages
 
-Tape `/set-boundaries`. Une page s'ouvre dans ton navigateur, avec un aperçu qui change à chaque clic.
+Taper `/set-boundaries`. Une page s'ouvre dans le navigateur, avec un aperçu qui change à chaque clic.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/reglages-dark.png">
@@ -85,20 +85,20 @@ Tape `/set-boundaries`. Une page s'ouvre dans ton navigateur, avec un aperçu qu
 
 - **La dose :** de « Jamais » à « Souvent ».
 - **Le style :** familiarité, absurde, sarcasme, humour noir, grossièreté.
-- **La cible :** le code seulement, ou toi aussi.
-- **Tes univers :** les sujets où il peut piocher un peu plus souvent.
-- **Les interdits :** 18 thèmes à bannir d'un clic, et tes propres mots.
+- **La cible :** le code seulement, ou aussi la personne qui l'a écrit.
+- **Les univers préférés :** les sujets où il peut piocher un peu plus souvent.
+- **Les interdits :** 18 thèmes à bannir d'un clic, plus une liste de mots libre.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/bannir-dark.png">
   <img src="docs/bannir-light.png" alt="Thèmes et mots bannis : Politique, Religion et belle-mère apparaissent barrés en rouge" width="100%">
 </picture>
 
-Tu peux aussi le dire dans la conversation :
+Tout peut aussi se demander dans la conversation :
 
-| Tu écris | Effet |
+| Message | Effet |
 |:--|:--|
-| « Bannis la politique » | Enregistré dans tes réglages |
+| « Bannis la politique » | Enregistré dans les réglages |
 | « Arrête les blagues » | Silence jusqu'à la fin de la conversation |
 | « Lâche-toi » | Plus libre jusqu'à la fin de la conversation |
 
@@ -115,13 +115,13 @@ Tu peux aussi le dire dans la conversation :
 | `levels.sarcasme` | `30` | 0 à 100 | L'ironie |
 | `levels.humour_noir` | `20` | 0 à 100 | La fatalité et les fins tragiques |
 | `levels.grossierete` | `0` | 0 à 100 | Les gros mots |
-| `target` | `"code"` | `"code"`, `"user"` | Avec `"user"`, tu peux prendre une pique |
+| `target` | `"code"` | `"code"`, `"user"` | Avec `"user"`, les piques peuvent aussi viser l'utilisateur |
 | `banned_fields` | `[]` | liste | Thèmes interdits de blague |
 | `banned_words` | `[]` | liste | Mots et sujets interdits de blague |
 | `favorite_topics` | `[]` | liste | Univers préférés, une image sur trois au plus |
 | `critical_guard` | `true` | `true`, `false` | Coupe l'humour sur les sujets graves |
 
-Sans ce fichier, les valeurs par défaut s'appliquent. Pour y revenir, supprime-le.
+Sans ce fichier, les valeurs par défaut s'appliquent. Pour y revenir, le supprimer.
 
 </details>
 
@@ -129,7 +129,7 @@ Sans ce fichier, les valeurs par défaut s'appliquent. Pour y revenir, supprime-
 
 ```mermaid
 flowchart LR
-    A[Ton message] --> B{C'est grave ?}
+    A[Message] --> B{C'est grave ?}
     B -- oui --> S[Réponse sobre]
     B -- non --> C{Un détail précis<br/>prête à réagir ?}
     C -- non --> S
@@ -139,10 +139,10 @@ flowchart LR
 ```
 
 - **Une touche par réponse, maximum.** Souvent zéro.
-- **Rien dans ton travail.** Ni le code, ni les commandes, ni les commits, ni les fichiers.
-- **Aucun stock de vannes.** Le skill décrit une façon de réagir. La blague part de ton bug à toi.
+- **Rien dans le travail livré.** Ni le code, ni les commandes, ni les commits, ni les fichiers.
+- **Aucun stock de vannes.** Le skill décrit une façon de réagir. La blague part du bug en cours.
 - **Jamais deux fois la même image** dans une conversation.
-- **Il parle ta langue**, sans jouer au jeune.
+- **La langue de la conversation**, sans jouer au jeune.
 
 ```text
 yapmode/
@@ -157,10 +157,10 @@ yapmode/
 ## Questions
 
 <details>
-<summary><b>Mes réglages partent quelque part ?</b></summary>
+<summary><b>Les réglages partent quelque part ?</b></summary>
 <br>
 
-La page les enregistre dans un fichier sur ta machine. Son petit serveur n'est accessible que depuis ton ordinateur et s'arrête dès que tu enregistres ou fermes, ou au bout de 30 minutes. Claude lit ensuite ce fichier pour adapter ses réponses, comme n'importe quel fichier que tu lui confies.
+La page les enregistre dans un fichier local. Son petit serveur n'est accessible que depuis l'ordinateur où il tourne, et s'arrête après « Enregistrer » ou « Fermer sans enregistrer », ou au bout de 30 minutes. Claude lit ensuite ce fichier pour adapter ses réponses, comme n'importe quel fichier qui lui est confié.
 </details>
 
 <details>
@@ -178,22 +178,22 @@ Non. Il est interdit de blague, c'est tout. Si la réponse technique en a besoin
 </details>
 
 <details>
-<summary><b>Je peux changer le ton ?</b></summary>
+<summary><b>Le ton peut se modifier ?</b></summary>
 <br>
 
 Oui, dans `yapmode/SKILL.md`, section « Mécanique ». Deux pièges :
 
-- **N'illustre pas une règle avec une blague**, sinon Claude la ressort partout. On a essayé.
-- **Garde les mêmes valeurs par défaut** dans `yapmode/SKILL.md` et `set-boundaries/server.py`.
+- **Ne pas illustrer une règle avec une blague**, sinon Claude la ressort partout. Testé, regretté.
+- **Garder les mêmes valeurs par défaut** dans `yapmode/SKILL.md` et `set-boundaries/server.py`.
 </details>
 
 <details>
-<summary><b>Comment je le désinstalle ?</b></summary>
+<summary><b>Comment désinstaller ?</b></summary>
 <br>
 
-Supprime `yapmode` et `set-boundaries` dans `~/.claude/skills/`, le fichier `~/.claude/yapmode.json` s'il existe, et la section YapMode de ton `CLAUDE.md`. Claude redevient sérieux. Dommage.
+Supprimer `yapmode` et `set-boundaries` dans `~/.claude/skills/`, le fichier `~/.claude/yapmode.json` s'il existe, et la section YapMode de `CLAUDE.md`. Claude redevient sérieux. Dommage.
 </details>
 
 ## Licence
 
-[MIT](LICENSE). Sers-toi.
+[MIT](LICENSE). Réutilisation libre.
