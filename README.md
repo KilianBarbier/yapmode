@@ -1,48 +1,51 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/banniere-dark.png">
-  <img src="docs/banniere-light.png" alt="YapMode. Claude répond comme un pro. Et de temps en temps, il craque." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner-en-dark.png">
+  <img src="docs/banner-en-light.png" alt="YapMode. Claude answers like a pro. And every now and then, it cracks." width="100%">
 </picture>
 
 <br><br>
 
+**English** &nbsp;|&nbsp; [Français](README.fr.md)
+
 [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-1d1d20)](https://code.claude.com/docs/en/skills)
 [![Python 3](https://img.shields.io/badge/Python-3-1d1d20)](https://www.python.org/)
-[![Dépendances : zéro](https://img.shields.io/badge/d%C3%A9pendances-z%C3%A9ro-1d1d20)](#installation)
-[![Licence MIT](https://img.shields.io/badge/licence-MIT-ffe3a0)](LICENSE)
+[![Dependencies: none](https://img.shields.io/badge/dependencies-none-1d1d20)](#installation)
+[![MIT license](https://img.shields.io/badge/license-MIT-ffe3a0)](LICENSE)
 
-**[Exemples](#ce-que-ça-donne)** &nbsp;|&nbsp; **[Installation](#installation)** &nbsp;|&nbsp; **[Réglages](#réglages)** &nbsp;|&nbsp; **[Fonctionnement](#comment-ça-marche)** &nbsp;|&nbsp; **[Questions](#questions)**
+**[Examples](#what-it-sounds-like)** &nbsp;|&nbsp; **[Installation](#installation)** &nbsp;|&nbsp; **[Settings](#settings)** &nbsp;|&nbsp; **[How it works](#how-it-works)** &nbsp;|&nbsp; **[Questions](#questions)**
 
 </div>
 
-YapMode est un skill pour [Claude Code](https://code.claude.com/docs). Il laisse Claude lâcher **une** phrase absurde quand le bug le mérite, puis donner la solution comme si de rien n'était. Quand c'est grave, il se tait.
+YapMode is a skill for [Claude Code](https://code.claude.com/docs). It lets Claude blurt out **one** absurd line when the bug deserves it, then hand over the fix as if nothing happened. When things are serious, it stays quiet.
 
-## Ce que ça donne
+## What it sounds like
 
-Des vraies réponses, sorties pendant les essais. Aucune n'est écrite dans le skill.
+Real answers from test runs. None of them are written in the skill. The centered div was answered in English; the others are translated from French.
 
-| Situation | Claude lâche |
+| Situation | Claude blurts out |
 |:--|:--|
-| `0.1 + 0.2` ne fait pas `0.3` | « Ce petit 4 tout au bout, là, personne lui a rien demandé. » |
-| Une base à choisir pour 15 personnes | « Monter un PostgreSQL serait franchement patapouf. » |
-| Un process Node traîne depuis mardi | « Depuis mardi ?! Mais on était jeunes, mardi. » |
-| Le rappel de 9 h part à 8 h | « J'ai mis Paris. Personne a parlé de Paris, et moi j'ai mis Paris. » |
-| 60 000 lignes de PHP passent en Rust pour vendredi | « Vendredi. Mais vendredi de quelle année, il a précisé ? » |
+| One hour spent centering a div | "An hour, for one div, okay, nobody tell the div it's winning." |
+| `0.1 + 0.2` is not `0.3` | "That little 4 at the very end, nobody asked it for anything." |
+| Picking a database for 15 people | "Setting up PostgreSQL would be frankly patapouf." |
+| A Node process has been running since Tuesday | "Since Tuesday?! But we were young on Tuesday." |
+| The 9 am reminder goes out at 8 | "I put Paris. Nobody said anything about Paris, and I put Paris." |
+| 60,000 lines of PHP to rewrite in Rust by Friday | "Friday. But Friday of what year, did he say?" |
 
-Et pour une clé AWS poussée sur un dépôt public :
+And for an AWS key pushed to a public repo:
 
-> Considère la clé comme compromise : des robots scannent GitHub en continu.
+> Treat the key as compromised: bots scan GitHub around the clock.
 
-Pas de blague. La marche à suivre, direct.
+No joke. Straight to the steps.
 
 ## Installation
 
-Prérequis : [Claude Code](https://code.claude.com/docs/en/setup), Git, et Python 3 pour la page de réglages.
+Requirements: [Claude Code](https://code.claude.com/docs/en/setup), Git, and Python 3 for the settings page.
 
-**1. Copier les deux skills**
+**1. Copy both skills**
 
-macOS, Linux ou Git Bash :
+macOS, Linux or Git Bash:
 
 ```bash
 git clone https://github.com/KilianBarbier/yapmode.git
@@ -61,139 +64,141 @@ Copy-Item -Recurse -Force yapmode\yapmode, yapmode\set-boundaries "$HOME\.claude
 
 </details>
 
-**2. Activer YapMode partout**
+**2. Turn YapMode on everywhere**
 
-Ajouter ces lignes à `~/.claude/CLAUDE.md` :
+Add these lines to `~/.claude/CLAUDE.md`:
 
 ```markdown
 # YapMode
-- Au début de chaque conversation, avant la première réponse, charger le skill `yapmode` (outil Skill) et l'appliquer aux réponses de chat et aux récaps de fin de tâche. Réglages : `/set-boundaries`.
+- At the start of every conversation, before the first reply, load the `yapmode` skill (Skill tool) and apply it to chat replies and end-of-task recaps. Settings: `/set-boundaries`.
 ```
 
-Pour l'inviter au cas par cas, sauter cette étape et taper `/yapmode`.
+To invite it only now and then, skip this step and type `/yapmode`.
 
-**3. Ouvrir une nouvelle conversation** et lui montrer le pire bug du moment.
+**3. Open a new conversation** and show it the worst bug of the day.
 
-## Réglages
+## Settings
 
-Taper `/set-boundaries`. Une page s'ouvre dans le navigateur, avec un aperçu qui change à chaque clic.
+Type `/set-boundaries`. A page opens in the browser, with a preview that changes on every click. The page is in French for now; Claude still jokes in the language of the conversation.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/reglages-dark.png">
-  <img src="docs/reglages-light.png" alt="Réglages de la dose et du style : fréquence, conduite quand c'est grave, cinq niveaux de ton et cible des piques" width="100%">
+  <img src="docs/reglages-light.png" alt="Dose and style settings, in French: frequency, behavior when things are serious, five tone levels and who can be teased" width="100%">
 </picture>
 
-- **La dose :** de « Jamais » à « Souvent ».
-- **Le style :** familiarité, absurde, sarcasme, humour noir, grossièreté.
-- **La cible :** le code seulement, ou aussi la personne qui l'a écrit.
-- **Les univers préférés :** les sujets où il peut piocher un peu plus souvent.
-- **Les interdits :** 18 thèmes à bannir d'un clic, plus une liste de mots libre.
+- **Dose:** from "Jamais" (never) to "Souvent" (often).
+- **Style:** familiarity, absurdity, sarcasm, dark humor, swearing.
+- **Target:** only the code, or also the person who wrote it.
+- **Favorite topics:** subjects it can draw from a little more often.
+- **Off limits:** 18 themes to ban in one click, plus a free list of words.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/bannir-dark.png">
-  <img src="docs/bannir-light.png" alt="Thèmes et mots bannis : Politique, Religion et belle-mère apparaissent barrés en rouge" width="100%">
+  <img src="docs/bannir-light.png" alt="Banned themes and words, in French: politics, religion and mother-in-law are crossed out in red" width="100%">
 </picture>
 
-Tout peut aussi se demander dans la conversation :
+It also works by just asking in the conversation:
 
-| Message | Effet |
+| Message | Effect |
 |:--|:--|
-| « Bannis la politique » | Enregistré dans les réglages |
-| « Arrête les blagues » | Silence jusqu'à la fin de la conversation |
-| « Lâche-toi » | Plus libre jusqu'à la fin de la conversation |
+| "Ban politics" | Saved to the settings |
+| "Stop the jokes" | Silence until the end of the conversation |
+| "Let loose" | Freer until the end of the conversation |
 
 <details>
-<summary><b>Toutes les options du fichier <code>~/.claude/yapmode.json</code></b></summary>
+<summary><b>Every option in <code>~/.claude/yapmode.json</code></b></summary>
 
 <br>
 
-| Clé | Défaut | Valeurs | Effet |
-|:--|:--|:--|:--|
-| `frequency` | `15` | 0 à 15 | 0 : jamais. 10 : environ une réponse sur trois. 15 : environ une sur deux. |
-| `levels.familiarite` | `75` | 0 à 100 | À quel point ça parle comme à l'oral |
-| `levels.absurde` | `75` | 0 à 100 | À quel point ça déraille |
-| `levels.sarcasme` | `30` | 0 à 100 | L'ironie |
-| `levels.humour_noir` | `20` | 0 à 100 | La fatalité et les fins tragiques |
-| `levels.grossierete` | `0` | 0 à 100 | Les gros mots |
-| `target` | `"code"` | `"code"`, `"user"` | Avec `"user"`, les piques peuvent aussi viser l'utilisateur |
-| `banned_fields` | `[]` | liste | Thèmes interdits de blague |
-| `banned_words` | `[]` | liste | Mots et sujets interdits de blague |
-| `favorite_topics` | `[]` | liste | Univers préférés, une image sur trois au plus |
-| `critical_guard` | `true` | `true`, `false` | Coupe l'humour sur les sujets graves |
+The key names are in French and must stay as they are.
 
-Sans ce fichier, les valeurs par défaut s'appliquent. Pour y revenir, le supprimer.
+| Key | Default | Values | Effect |
+|:--|:--|:--|:--|
+| `frequency` | `15` | 0 to 15 | 0: never. 10: about one reply in three. 15: about one in two. |
+| `levels.familiarite` | `75` | 0 to 100 | Familiarity: how much it sounds like speech |
+| `levels.absurde` | `75` | 0 to 100 | Absurdity: how far it goes off the rails |
+| `levels.sarcasme` | `30` | 0 to 100 | Sarcasm |
+| `levels.humour_noir` | `20` | 0 to 100 | Dark humor: doom and tragic endings |
+| `levels.grossierete` | `0` | 0 to 100 | Swearing |
+| `target` | `"code"` | `"code"`, `"user"` | With `"user"`, the user can be teased too |
+| `banned_fields` | `[]` | list | Themes that are never joked about |
+| `banned_words` | `[]` | list | Words and subjects that are never joked about |
+| `favorite_topics` | `[]` | list | Favorite topics, one image in three at most |
+| `critical_guard` | `true` | `true`, `false` | Cuts the humor on serious subjects |
+
+Without this file, the defaults apply. To go back to them, delete it.
 
 </details>
 
-## Comment ça marche
+## How it works
 
 ```mermaid
 flowchart LR
-    A[Message] --> B{C'est grave ?}
-    B -- oui --> S[Réponse sobre]
-    B -- non --> C{Un détail précis<br/>prête à réagir ?}
-    C -- non --> S
-    C -- oui --> D{Banni ou<br/>déjà fait ?}
-    D -- oui --> S
-    D -- non --> T[Une touche,<br/>puis la solution]
+    A[Message] --> B{Is it serious?}
+    B -- yes --> S[Sober answer]
+    B -- no --> C{A specific detail<br/>worth reacting to?}
+    C -- no --> S
+    C -- yes --> D{Banned or<br/>already done?}
+    D -- yes --> S
+    D -- no --> T[One line,<br/>then the fix]
 ```
 
-- **Une touche par réponse, maximum.** Souvent zéro.
-- **Rien dans le travail livré.** Ni le code, ni les commandes, ni les commits, ni les fichiers.
-- **Aucun stock de vannes.** Le skill décrit une façon de réagir. La blague part du bug en cours.
-- **Jamais deux fois la même image** dans une conversation.
-- **La langue de la conversation**, sans jouer au jeune.
+- **One line per reply, at most.** Often zero.
+- **Nothing in the delivered work.** Not in code, commands, commits or files.
+- **No stock of jokes.** The skill describes a way of reacting. The joke comes from the bug at hand.
+- **Never the same image twice** in a conversation.
+- **The language of the conversation**, without trying to sound young.
 
 ```text
 yapmode/
-├── yapmode/SKILL.md          le ton : dosage, mécanique, garde-fous
+├── yapmode/SKILL.md          the tone: dose, mechanics, safeguards (in French)
 ├── set-boundaries/
-│   ├── SKILL.md              la commande /set-boundaries
-│   ├── server.py             le serveur local, sans dépendance
-│   └── page.html             la page de réglages
-└── docs/                     les images de ce README
+│   ├── SKILL.md              the /set-boundaries command
+│   ├── server.py             the local server, no dependencies
+│   └── page.html             the settings page
+└── docs/                     the images in this README
 ```
 
 ## Questions
 
 <details>
-<summary><b>Les réglages partent quelque part ?</b></summary>
+<summary><b>Do the settings get sent anywhere?</b></summary>
 <br>
 
-La page les enregistre dans un fichier local. Son petit serveur n'est accessible que depuis l'ordinateur où il tourne, et s'arrête après « Enregistrer » ou « Fermer sans enregistrer », ou au bout de 30 minutes. Claude lit ensuite ce fichier pour adapter ses réponses, comme n'importe quel fichier qui lui est confié.
+The page saves them to a local file. Its small server can only be reached from the computer it runs on, and stops after saving, after closing without saving, or after 30 minutes. Claude then reads that file to adapt its replies, like any other file it is given.
 </details>
 
 <details>
-<summary><b>Il respecte vraiment la dose ?</b></summary>
+<summary><b>Does it really stick to the dose?</b></summary>
 <br>
 
-Il la vise, il ne la mesure pas. C'est une consigne donnée à un modèle, pas un compteur. Il y aura des bides.
+It aims for it, it doesn't measure it. This is an instruction given to a model, not a counter. Some jokes will flop.
 </details>
 
 <details>
-<summary><b>Un mot banni disparaît aussi des réponses sérieuses ?</b></summary>
+<summary><b>Does a banned word also disappear from serious answers?</b></summary>
 <br>
 
-Non. Il est interdit de blague, c'est tout. Si la réponse technique en a besoin, il reste.
+No. It is off limits for jokes, that's all. If the technical answer needs it, it stays.
 </details>
 
 <details>
-<summary><b>Le ton peut se modifier ?</b></summary>
+<summary><b>Can the tone be changed?</b></summary>
 <br>
 
-Oui, dans `yapmode/SKILL.md`, section « Mécanique ». Deux pièges :
+Yes, in `yapmode/SKILL.md`, under "Mécanique". Two traps:
 
-- **Ne pas illustrer une règle avec une blague**, sinon Claude la ressort partout. Testé, regretté.
-- **Garder les mêmes valeurs par défaut** dans `yapmode/SKILL.md` et `set-boundaries/server.py`.
+- **Don't illustrate a rule with a joke**, or Claude will repeat it everywhere. Tried it, regretted it.
+- **Keep the same defaults** in `yapmode/SKILL.md` and `set-boundaries/server.py`.
 </details>
 
 <details>
-<summary><b>Comment désinstaller ?</b></summary>
+<summary><b>How to uninstall it?</b></summary>
 <br>
 
-Supprimer `yapmode` et `set-boundaries` dans `~/.claude/skills/`, le fichier `~/.claude/yapmode.json` s'il existe, et la section YapMode de `CLAUDE.md`. Claude redevient sérieux. Dommage.
+Delete `yapmode` and `set-boundaries` from `~/.claude/skills/`, the `~/.claude/yapmode.json` file if it exists, and the YapMode section of `CLAUDE.md`. Claude goes back to being serious. Shame.
 </details>
 
-## Licence
+## License
 
-[MIT](LICENSE). Réutilisation libre.
+[MIT](LICENSE). Free to reuse.
