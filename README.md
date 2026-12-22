@@ -76,11 +76,11 @@ Tu préfères l'inviter au cas par cas ? Saute cette étape et tape `/yapmode`.
 
 ## Réglages
 
-Tape `/set-boundaries`. Une page s'ouvre dans ton navigateur, et l'exemple change à chaque clic.
+Tape `/set-boundaries`. Une page s'ouvre dans ton navigateur, avec un aperçu qui change à chaque clic.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/reglages-dark.png">
-  <img src="docs/reglages-light.png" alt="Page de réglages : fréquence, conduite quand c'est grave, niveaux de familiarité et d'absurde, avec un aperçu de réponse à droite" width="100%">
+  <img src="docs/reglages-light.png" alt="Réglages de la dose et du style : fréquence, conduite quand c'est grave, cinq niveaux de ton et cible des piques" width="100%">
 </picture>
 
 - **La dose :** de « Jamais » à « Souvent ».
@@ -91,7 +91,7 @@ Tape `/set-boundaries`. Une page s'ouvre dans ton navigateur, et l'exemple chang
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/bannir-dark.png">
-  <img src="docs/bannir-light.png" alt="Thèmes bannis : Politique et Religion apparaissent barrés en rouge" width="100%">
+  <img src="docs/bannir-light.png" alt="Thèmes et mots bannis : Politique, Religion et belle-mère apparaissent barrés en rouge" width="100%">
 </picture>
 
 Tu peux aussi le dire dans la conversation :
