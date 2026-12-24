@@ -19,7 +19,7 @@
 
 </div>
 
-YapMode est un skill pour [Claude Code](https://code.claude.com/docs). Il laisse Claude lâcher **une** phrase absurde quand le bug le mérite, puis donner la solution comme si de rien n'était. Quand c'est grave, il se tait.
+YapMode est un skill pour [Claude Code](https://code.claude.com/docs). Il laisse Claude lâcher **une** phrase absurde quand le bug, ou la victoire, le mérite, puis donner la solution comme si de rien n'était. Quand c'est grave, il se tait.
 
 ## Ce que ça donne
 
@@ -27,6 +27,8 @@ Des vraies réponses, sorties pendant les essais. Aucune n'est écrite dans le s
 
 | Situation | Claude lâche |
 |:--|:--|
+| Un compresseur maison passe 10 % devant son concurrent | « Mais qu'ils viennent, qu'ils ramènent leurs fichiers, on les leur rend plus petits ! » |
+| Une page d'accueil passe de 48 à 100 sur Lighthouse, le concurrent est à 71 | « Vingt-neuf points d'avance, et on partait 23 derrière, mais qu'ils prennent leur temps surtout, nous on est bien là ! » |
 | `0.1 + 0.2` ne fait pas `0.3` | « Ce petit 4 tout au bout, là, personne lui a rien demandé. » |
 | Une base à choisir pour 15 personnes | « Monter un PostgreSQL serait franchement patapouf. » |
 | Un process Node traîne depuis mardi | « Depuis mardi ?! Mais on était jeunes, mardi. » |
@@ -143,6 +145,7 @@ flowchart LR
 
 - **Une touche par réponse, maximum.** Souvent zéro.
 - **Rien dans le travail livré.** Ni le code, ni les commandes, ni les commits, ni les fichiers.
+- **L'humeur suit la situation.** Panique quand ça casse, fanfaronnade quand ça gagne, si la victoire est vraiment mesurée.
 - **Aucun stock de vannes.** Le skill décrit une façon de réagir. La blague part du bug en cours.
 - **Jamais deux fois la même image** dans une conversation.
 - **La langue de la conversation**, sans jouer au jeune.
