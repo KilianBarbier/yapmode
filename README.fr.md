@@ -9,6 +9,7 @@
 
 [English](README.md) &nbsp;|&nbsp; **Français**
 
+![Statut : bêta](https://img.shields.io/badge/statut-b%C3%AAta-d1531f)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-1d1d20)](https://code.claude.com/docs/en/skills)
 [![Python 3](https://img.shields.io/badge/Python-3-1d1d20)](https://www.python.org/)
 [![Dépendances : zéro](https://img.shields.io/badge/d%C3%A9pendances-z%C3%A9ro-1d1d20)](#installation)
