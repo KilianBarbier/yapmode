@@ -19,7 +19,7 @@
 
 </div>
 
-YapMode is a skill for [Claude Code](https://code.claude.com/docs). It lets Claude blurt out **one** absurd line when the bug deserves it, then hand over the fix as if nothing happened. When things are serious, it stays quiet.
+YapMode is a skill for [Claude Code](https://code.claude.com/docs). It lets Claude blurt out **one** absurd line when the bug, or the win, deserves it, then hand over the fix as if nothing happened. When things are serious, it stays quiet.
 
 ## What it sounds like
 
@@ -27,6 +27,8 @@ Real answers from test runs. None of them are written in the skill. The centered
 
 | Situation | Claude blurts out |
 |:--|:--|
+| A homemade compressor pulls 10% ahead of its rival | "But let them come, let them bring their files, we'll hand them back smaller!" |
+| A home page goes from 48 to 100 on Lighthouse, the competitor is at 71 | "Twenty-nine points ahead, and we started 23 behind, but please, let them take their time, we're good here!" |
 | One hour spent centering a div | "An hour, for one div, okay, nobody tell the div it's winning." |
 | `0.1 + 0.2` is not `0.3` | "That little 4 at the very end, nobody asked it for anything." |
 | Picking a database for 15 people | "Setting up PostgreSQL would be frankly patapouf." |
@@ -146,6 +148,7 @@ flowchart LR
 
 - **One line per reply, at most.** Often zero.
 - **Nothing in the delivered work.** Not in code, commands, commits or files.
+- **The mood follows the situation.** Panic when it breaks, bragging when it wins, if the win was actually measured.
 - **No stock of jokes.** The skill describes a way of reacting. The joke comes from the bug at hand.
 - **Never the same image twice** in a conversation.
 - **The language of the conversation**, without trying to sound young.
