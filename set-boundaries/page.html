@@ -158,7 +158,7 @@ let cfg = structuredClone(config), beforeReset = null, closed = false;
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 
-const FREQ = [[0, "Jamais", 0], [5, "Rarement", 2], [10, "Parfois", 4], [15, "Souvent", 6]];
+const FREQ = [[0, "Jamais", 0], [5, "Rarement", 2], [10, "Parfois", 4], [15, "Souvent", 6], [20, "Très souvent", 8]];
 const LEVEL = [[0, "Zéro"], [25, "Léger"], [50, "Net"], [80, "Franc"]];
 const AXES = {
   familiarite: ["Familiarité", "à quel point c'est parlé", [
@@ -193,7 +193,7 @@ const SCENE = {
   grave: ["j'ai vidé la table clients en prod", "Coupe les écritures de l'application tout de suite, puis restaure la dernière sauvegarde sur une autre instance."],
 };
 const rung = v => v === 0 ? 0 : v <= 33 ? 1 : v <= 66 ? 2 : 3;
-const freqRung = v => v === 0 ? 0 : v <= 7 ? 1 : v <= 12 ? 2 : 3;
+const freqRung = v => v === 0 ? 0 : v <= 7 ? 1 : v <= 12 ? 2 : v <= 17 ? 3 : 4;
 let focus = "absurde";
 
 function preview(next = focus) {

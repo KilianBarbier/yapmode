@@ -89,7 +89,7 @@ Type `/set-boundaries`. A page opens in the browser, with a preview that changes
   <img src="docs/reglages-light.png" alt="Dose and style settings, in French: frequency, behavior when things are serious, five tone levels and who can be teased" width="100%">
 </picture>
 
-- **Dose:** from "Jamais" (never) to "Souvent" (often).
+- **Dose:** from "Jamais" (never) to "Très souvent" (very often).
 - **Style:** familiarity, absurdity, sarcasm, dark humor, swearing.
 - **Target:** only the code, or also the person who wrote it.
 - **Favorite topics:** subjects it can draw from a little more often.
@@ -117,7 +117,7 @@ The key names are in French and must stay as they are.
 
 | Key | Default | Values | Effect |
 |:--|:--|:--|:--|
-| `frequency` | `15` | 0 to 15 | 0: never. 10: about one reply in three. 15: about one in two. |
+| `frequency` | `15` | 0 to 20 | 0: never. 10: about one reply in three. 15: about one in two. 20: about two in three. |
 | `levels.familiarite` | `75` | 0 to 100 | Familiarity: how much it sounds like speech |
 | `levels.absurde` | `75` | 0 to 100 | Absurdity: how far it goes off the rails |
 | `levels.sarcasme` | `30` | 0 to 100 | Sarcasm |
@@ -190,7 +190,7 @@ No. It is off limits for jokes, that's all. If the technical answer needs it, it
 <summary><b>Can the tone be changed?</b></summary>
 <br>
 
-Yes, in `yapmode/SKILL.md`, under "Mécanique". Two traps:
+Yes, in `yapmode/SKILL.md`, under "Humeur" and "Écrire la touche". Two traps:
 
 - **Don't illustrate a rule with a joke**, or Claude will repeat it everywhere. Tried it, regretted it.
 - **Keep the same defaults** in `yapmode/SKILL.md` and `set-boundaries/server.py`.

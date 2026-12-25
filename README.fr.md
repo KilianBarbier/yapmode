@@ -88,7 +88,7 @@ Taper `/set-boundaries`. Une page s'ouvre dans le navigateur, avec un aperçu qu
   <img src="docs/reglages-light.png" alt="Réglages de la dose et du style : fréquence, conduite quand c'est grave, cinq niveaux de ton et cible des piques" width="100%">
 </picture>
 
-- **La dose :** de « Jamais » à « Souvent ».
+- **La dose :** de « Jamais » à « Très souvent ».
 - **Le style :** familiarité, absurde, sarcasme, humour noir, grossièreté.
 - **La cible :** le code seulement, ou aussi la personne qui l'a écrit.
 - **Les univers préférés :** les sujets où il peut piocher un peu plus souvent.
@@ -114,7 +114,7 @@ Tout peut aussi se demander dans la conversation :
 
 | Clé | Défaut | Valeurs | Effet |
 |:--|:--|:--|:--|
-| `frequency` | `15` | 0 à 15 | 0 : jamais. 10 : environ une réponse sur trois. 15 : environ une sur deux. |
+| `frequency` | `15` | 0 à 20 | 0 : jamais. 10 : environ une réponse sur trois. 15 : environ une sur deux. 20 : environ deux sur trois. |
 | `levels.familiarite` | `75` | 0 à 100 | À quel point ça parle comme à l'oral |
 | `levels.absurde` | `75` | 0 à 100 | À quel point ça déraille |
 | `levels.sarcasme` | `30` | 0 à 100 | L'ironie |
@@ -187,7 +187,7 @@ Non. Il est interdit de blague, c'est tout. Si la réponse technique en a besoin
 <summary><b>Le ton peut se modifier ?</b></summary>
 <br>
 
-Oui, dans `yapmode/SKILL.md`, section « Mécanique ». Deux pièges :
+Oui, dans `yapmode/SKILL.md`, sections « Humeur » et « Écrire la touche ». Deux pièges :
 
 - **Ne pas illustrer une règle avec une blague**, sinon Claude la ressort partout. Testé, regretté.
 - **Garder les mêmes valeurs par défaut** dans `yapmode/SKILL.md` et `set-boundaries/server.py`.

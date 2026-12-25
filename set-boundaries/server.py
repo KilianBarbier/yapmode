@@ -59,7 +59,7 @@ def clean(raw):
     guard = raw.get("critical_guard")
     return {
         "version": 1,
-        "frequency": number(raw.get("frequency"), DEFAULTS["frequency"], 15),
+        "frequency": number(raw.get("frequency"), DEFAULTS["frequency"], 20),
         "levels": {k: number(levels.get(k), d, 100) for k, d in LEVELS.items()},
         "target": "user" if raw.get("target") == "user" else "code",
         "banned_fields": strings(raw.get("banned_fields")),
